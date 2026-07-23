@@ -1,7 +1,5 @@
 # Student Management System - React Frontend
 
-A plain React (Vite) frontend for the Spring Boot Student Management backend.
-
 ## Pages
 - Login / Register
 - Dashboard (total students + recently added)
@@ -9,19 +7,6 @@ A plain React (Vite) frontend for the Spring Boot Student Management backend.
 - Add Student
 - Edit Student
 
-## Important - backend change needed
-
-The `StudentController.java` in the backend only returns HTML view names
-(Thymeleaf), it does not return JSON. To make this React app work, add the
-new file `StudentApiController.java` (included alongside this zip) into:
-
-```
-src/main/java/com/apigateway/example/controller/
-```
-
-This adds JSON endpoints under `/api/students/...` without touching your
-existing controller. `AuthController` already returns JSON so login/register
-work as-is.
 
 ## Setup
 
