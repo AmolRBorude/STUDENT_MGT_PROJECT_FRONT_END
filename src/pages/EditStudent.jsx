@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
@@ -5,12 +6,14 @@ import api from "../api/api";
 export default function EditStudent() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     department: "",
     city: "",
   });
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -45,68 +48,106 @@ export default function EditStudent() {
 
   if (loading) {
     return (
-      <div className="container">
-        <p>Loading...</p>
+      <div className="container edit-student-page">
+        <div className="edit-loading-card">
+          <div className="loading-spinner"></div>
+          <p>Loading student details...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="container">
-      <h1>Edit Student</h1>
-      <form onSubmit={handleSubmit}>
-        <label>Full Name</label>
-        <input
-          type="text"
-          name="name"
-          value={form.name || ""}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={form.email || ""}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Department</label>
-        <input
-          type="text"
-          name="department"
-          value={form.department || ""}
-          onChange={handleChange}
-          required
-        />
-
-        <label>City</label>
-        <input
-          type="text"
-          name="city"
-          value={form.city || ""}
-          onChange={handleChange}
-          required
-        />
-
-        {error && <p className="error-msg">{error}</p>}
-
+    <div className="container edit-student-page">
+      <div className="edit-student-header">
         <div>
-          <button type="submit" className="btn">
-            Update Student
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            style={{ marginLeft: "10px" }}
-            onClick={() => navigate("/students")}
-          >
-            Cancel
-          </button>
+          <span className="page-eyebrow">STUDENT MANAGEMENT</span>
+          <h1>Edit Student</h1>
+          <p>Update the student's information below.</p>
         </div>
-      </form>
+      </div>
+
+      <div className="student-form-card">
+        <div className="form-heading">
+          <div className="form-heading-icon">✎</div>
+          <div>
+            <h2>Student Information</h2>
+            <p>Make changes to the student profile.</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="student-form-grid">
+            <div className="form-group">
+              <label htmlFor="name">Full Name</label>
+              <input
+                id="name"
+                type="text"
+                name="name"
+                placeholder="Enter full name"
+                value={form.name || ""}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="Enter email address"
+                value={form.email || ""}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="department">Department</label>
+              <input
+                id="department"
+                type="text"
+                name="department"
+                placeholder="Enter department"
+                value={form.department || ""}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="city">City</label>
+              <input
+                id="city"
+                type="text"
+                name="city"
+                placeholder="Enter city"
+                value={form.city || ""}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
+
+          {error && <p className="error-msg">{error}</p>}
+
+          <div className="student-form-actions">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => navigate("/students")}
+            >
+              Cancel
+            </button>
+
+            <button type="submit" className="btn">
+              Update Student
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

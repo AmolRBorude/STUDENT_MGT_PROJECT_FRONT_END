@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
@@ -9,6 +10,7 @@ export default function AddStudent() {
     department: "",
     city: "",
   });
+
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -29,61 +31,95 @@ export default function AddStudent() {
   };
 
   return (
-    <div className="container">
-      <h1>Add Student</h1>
-      <form onSubmit={handleSubmit}>
-        <label>Full Name</label>
-        <input
-          type="text"
-          name="name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
+    <div className="container add-student-page">
 
-        <label>Email</label>
-        <input
-          type="email"
-          name="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
-
-        <label>Department</label>
-        <input
-          type="text"
-          name="department"
-          value={form.department}
-          onChange={handleChange}
-          required
-        />
-
-        <label>City</label>
-        <input
-          type="text"
-          name="city"
-          value={form.city}
-          onChange={handleChange}
-          required
-        />
-
-        {error && <p className="error-msg">{error}</p>}
-
+      <div className="add-student-header">
         <div>
-          <button type="submit" className="btn">
-            Save Student
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            style={{ marginLeft: "10px" }}
-            onClick={() => navigate("/students")}
-          >
-            Cancel
-          </button>
+          <h1>Add New Student</h1>
+          <p>Enter student information to add a new record.</p>
         </div>
-      </form>
+      </div>
+
+      <div className="student-form-card">
+
+        <div className="form-heading">
+          <h2>Student Information</h2>
+          <p>Please fill in all the required details below.</p>
+        </div>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="student-form-grid">
+
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter student's full name"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter student's email"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Department</label>
+              <input
+                type="text"
+                name="department"
+                placeholder="Enter department"
+                value={form.department}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label>City</label>
+              <input
+                type="text"
+                name="city"
+                placeholder="Enter city"
+                value={form.city}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+          </div>
+
+          {error && <p className="error-msg">{error}</p>}
+
+          <div className="student-form-actions">
+
+            <button type="button" className="btn btn-secondary"
+              onClick={() => navigate("/students")}>
+              Cancel
+            </button>
+
+            <button type="submit" className="btn save-student-btn">
+              Save Student →
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
@@ -29,33 +30,45 @@ export default function Login() {
 
   return (
     <div className="auth-container">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <label>Email</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+      <div className="login-card">
 
-        <label>Password</label>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <h2>Welcome Back</h2>
+        <p className="login-subtitle">
+          Login to continue to your account
+        </p>
 
-        {error && <p className="error-msg">{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-        <button type="submit" className="btn" style={{ width: "100%" }}>
-          Login
-        </button>
-      </form>
-      <p className="small-note">
-        Don't have an account? <Link to="/register">Register here</Link>
-      </p>
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          {error && <p className="error-msg">{error}</p>}
+
+          <button type="submit" className="btn login-submit">
+            Login <span>→</span>
+          </button>
+        </form>
+
+        <p className="small-note">
+          Don't have an account?
+          <Link to="/register"> Register here</Link>
+        </p>
+
+      </div>
     </div>
   );
 }
